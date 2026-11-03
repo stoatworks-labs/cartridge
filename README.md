@@ -21,6 +21,8 @@ Putting a 240p Mega Drive frame through a real composite encoder, with dot crawl
 cross-colour that come from the encoding rather than being painted on, is what this was made
 for.
 
+The [project page](https://stoatworks-labs.com/software/cartridge/) has the downloads, the [user guide](https://stoatworks-labs.com/software/cartridge/guide/) and the video.
+
 > **No emulator core, BIOS image or game is included, and none ever will be.**
 > You supply your own, the same as you would with RetroArch.
 > **[docs/CORES.md](docs/CORES.md) is how to get them**: where to download, which core for
