@@ -751,14 +751,23 @@ FFResult CartridgePlugin::ProcessOpenGL( ProcessOpenGLStruct* pGL )
 				 mTextureWidth ? float( mFrameWidth ) / float( mTextureWidth ) : 1.0f,
 				 mTextureHeight ? float( mFrameHeight ) / float( mTextureHeight ) : 1.0f );
 
-	glDisable( GL_BLEND );
+	// The picture is opaque and replaces what is under it, so blending is
+	// switched off for the quad -- and then put back exactly as the host had
+	// it. Up to 0.1.3 this ended by switching blending ON with
+	// ONE / ONE_MINUS_SRC_ALPHA whatever the host had, which leaked into
+	// whatever the host drew next.
+	const GLboolean blendWasOn = glIsEnabled( GL_BLEND );
+	if( blendWasOn )
+		glDisable( GL_BLEND );
+
 	glDrawArrays( GL_TRIANGLE_STRIP, 0, 4 );
+
+	if( blendWasOn )
+		glEnable( GL_BLEND );
 
 	glUseProgram( 0 );
 	glBindVertexArray( 0 );
 	glBindTexture( GL_TEXTURE_2D, 0 );
-	glEnable( GL_BLEND );
-	glBlendFunc( GL_ONE, GL_ONE_MINUS_SRC_ALPHA );
 
 	return FF_SUCCESS;
 }

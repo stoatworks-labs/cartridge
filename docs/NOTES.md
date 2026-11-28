@@ -123,3 +123,21 @@ then scaled ×3 with nearest-neighbour (the core draws 376×464). The core seeds
 its own tiles, so a rerun gives a different board and score. The website's caption
 had described this picture while the page showed the mark-only thumbnail, and the
 render is what closed that gap.
+
+## 2026-11-28: v0.1.4 — the host's blend state, put back
+
+Part of a fleet pass over the Resolume plugins (performance, missing features,
+Arena-native presets). Cartridge was already doing the expensive things right:
+the core runs on its own thread at the console's rate, and a frame is uploaded
+only when its serial is new, so a repeated composition frame costs a quad and
+nothing else. What it got wrong was GL state: every draw ended by switching
+blending ON with `ONE / ONE_MINUS_SRC_ALPHA`, whatever the host had. Now it is
+put back as found (AGENTS.md, "Blending goes back exactly as the host had it").
+`cargl --check` gained three checks; against the 0.1.3 code two of them fail.
+
+No Arena-native presets: the controls are a file picker, a transport, Scaling,
+Pixel Aspect, Smoothing and the pad, none of which makes a look.
+
+Smoke-tested in Arena 7.29 on macOS over REST with the repo's test core: the
+four corner blocks land where they should and the 4:3 picture pillarboxes.
+

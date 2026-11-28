@@ -122,6 +122,15 @@ allocates under a `ScopedTextureBinding` whose destructor clears the binding, an
 `FFGLFBO::Release` leaks its colour texture. A source draws a textured quad and
 needs neither.
 
+**Blending goes back exactly as the host had it.** The picture is opaque and
+replaces what is under it, so the quad is drawn with GL_BLEND off. Up to 0.1.3
+the draw then ended `glEnable( GL_BLEND ); glBlendFunc( GL_ONE,
+GL_ONE_MINUS_SRC_ALPHA )` unconditionally, which leaked into whatever the host
+drew next. It now remembers whether blending was on, switches it off only if it
+was, and switches it back on after; the blend function is never touched.
+`cargl --check` asserts both cases (a host with blending off, and one with its
+own SRC_ALPHA function) and fails both against the 0.1.3 code.
+
 **`flat`, `active`, `filter`, `input`, `output`, `sample` and `common` are GLSL
 reserved words**, and a shader that will not compile surfaces only at runtime as
 "the plugin does nothing". That is what `Diag` and `cargl` are for.

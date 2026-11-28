@@ -882,6 +882,42 @@ int main( int argc, char** argv )
 	{
 		CheckFittedCorners( rgba, vw, vh );
 
+		// The host's blend state must come back exactly as it went in. Up to
+		// 0.1.3 the plugin ended every draw by switching blending ON with
+		// ONE / ONE_MINUS_SRC_ALPHA, whatever the host had.
+		{
+			glDisable( GL_BLEND );
+			DrawOnce( plugin, target );
+			const bool stillOff = glIsEnabled( GL_BLEND ) == GL_FALSE;
+
+			glEnable( GL_BLEND );
+			glBlendFunc( GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA );
+			const auto blended = DrawOnce( plugin, target );
+			GLint src = 0, dst = 0;
+			glGetIntegerv( GL_BLEND_SRC_RGB, &src );
+			glGetIntegerv( GL_BLEND_DST_RGB, &dst );
+			const bool stillOn = glIsEnabled( GL_BLEND ) == GL_TRUE && src == GL_SRC_ALPHA
+								 && dst == GL_ONE_MINUS_SRC_ALPHA;
+			glDisable( GL_BLEND );
+			glBlendFunc( GL_ONE, GL_ZERO );
+
+			if( stillOff )
+				Pass( "GL state: a host with blending off gets it back off" );
+			else
+				Fail( "GL state: the plugin left blending switched on" );
+			if( stillOn )
+				Pass( "GL state: a host's own blend function comes back unchanged" );
+			else
+				Fail( "GL state: the host's blend function was replaced" );
+
+			const FittedRect r = FitRect( vw, vh );
+			if( png::Sample( blended.data(), vw, vh, r.left + r.blockW / 2, r.top + r.blockH / 2 )
+					.Near( 255, 0, 0 ) )
+				Pass( "GL state: the picture is unchanged under the host's blending" );
+			else
+				Fail( "GL state: the host's blending changed the picture" );
+		}
+
 		// Stretch must reach the frame edge. Scaling is applied on the very next
 		// draw -- it is pure render-side arithmetic and does not wait on the
 		// emulator -- but it is still expressed as a condition so a regression
