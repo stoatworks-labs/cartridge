@@ -4,8 +4,9 @@
 > (Anthropic), directed and reviewed by a human author. The macOS build has been checked end to
 > end, from a synthetic core up through real third-party cores and mGBA running a real GBA
 > cartridge image, to Resolume Arena 7.27.1 with cores swapped live on a running layer. **The Windows
-> build is compiled in CI and ships as of v0.1.2, but has never been loaded into a Windows
-> host**, and the Linux branch has never been built. Whether a controller MIDI-maps onto the
+> build** ships as of v0.1.2, and from v0.1.4 has loaded in Resolume Arena 7.27.1 on a Windows VM
+> with the repo's test core, on software OpenGL: **no real Windows graphics driver or real core
+> has run it yet**, and the Linux branch has never been built. Whether a controller MIDI-maps onto the
 > pad is **unconfirmed**, so check it in your own rig before a show depends on it. The details
 > are in the Status section further down.
 
@@ -159,6 +160,12 @@ macOS builds are signed and notarised and open normally. The Windows builds are 
 
 ## Status
 
+**v0.1.4** (2026-11-28) puts the host's OpenGL blending back the way it found it after every
+frame: up to v0.1.3, whatever Resolume drew after Cartridge inherited Cartridge's blend function.
+It's also the first Windows build loaded into a host: Resolume Arena 7.27.1 on a Windows VM, with
+the repo's test core on software OpenGL. The DLL registers, all 27 controls match, and the test
+core's picture renders.
+
 **v0.1.3** (2026-10-06) lists the plugin as *SW Cartridge* in the host's browser, as
 every Stoatworks plugin now is, and drops zlib from the Windows build's dependencies (only the
 Unix-only test harness used it). Nothing else changed.
@@ -198,9 +205,10 @@ One thing's still unconfirmed, and it needs hardware rather than a session:
   on them yet. Check it in your own rig before a show depends on it.
 
 The macOS build is universal (Apple Silicon and Intel), Developer ID-signed and notarised, so
-it opens without a Gatekeeper step. The Windows build is compiled in CI and ships as a zip,
-but **nobody has loaded it into a Windows host**. The Linux branch has never been built, and
-there's no binary published for it.
+it opens without a Gatekeeper step. The Windows build ships as a zip. It has loaded in Resolume
+Arena 7.27.1 on a Windows VM, with the repo's test core on software OpenGL, but **nobody has run
+it on a real Windows graphics driver or with a real core**. The Linux branch has never been
+built, and there's no binary published for it.
 
 <!-- attributions:start -->
 This project is built on other people's work — see [ATTRIBUTIONS.md](ATTRIBUTIONS.md).

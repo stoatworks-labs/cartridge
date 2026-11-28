@@ -29,8 +29,10 @@ that come from the encoding rather than being painted on, is what this was made 
 > One thing's still unconfirmed, and it needs hardware rather than a session: **whether a
 > controller actually MIDI-maps onto the pad**. The buttons are ordinary boolean parameters, so
 > Resolume should map them like any other, but nobody has put a real controller on them. The
-> **Windows build ships as an x64 zip from v0.1.2 but has never been loaded into a Windows
-> host**, and the **Linux branch has never been built**, so no binary is published for it.
+> **Windows build** ships as an x64 zip from v0.1.2 and, from v0.1.4, has loaded in Resolume
+> Arena 7.27.1 on a Windows VM with the repo's test core on software OpenGL, but **no real Windows
+> graphics driver or real core has run it yet**. The **Linux branch has never been built**, so no
+> binary is published for it.
 >
 > This codebase was created with AI assistance, directed and reviewed by a human author.
 
