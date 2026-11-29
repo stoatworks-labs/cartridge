@@ -131,15 +131,15 @@ is your responsibility too.
 
 ## Download
 
-**[v0.1.3](https://github.com/stoatworks-labs/cartridge/releases/tag/v0.1.3)** — prebuilt for macOS and Windows. Pick your platform:
+**[v0.1.4](https://github.com/stoatworks-labs/cartridge/releases/tag/v0.1.4)** — prebuilt for macOS and Windows. Pick your platform:
 
 <details>
 <summary><b>macOS</b> — Universal (Apple Silicon + Intel)</summary>
 
 | Build | Download | Size |
 | --- | --- | --- |
-| Universal (Apple Silicon + Intel) · .dmg disk image | [`cartridge-0.1.3-macos-universal.dmg`](https://github.com/stoatworks-labs/cartridge/releases/download/v0.1.3/cartridge-0.1.3-macos-universal.dmg) | 551 KB |
-| Universal (Apple Silicon + Intel) · .zip archive | [`cartridge-0.1.3-macos-universal.zip`](https://github.com/stoatworks-labs/cartridge/releases/download/v0.1.3/cartridge-0.1.3-macos-universal.zip) | 271 KB |
+| Universal (Apple Silicon + Intel) · .dmg disk image | [`cartridge-0.1.4-macos-universal.dmg`](https://github.com/stoatworks-labs/cartridge/releases/download/v0.1.4/cartridge-0.1.4-macos-universal.dmg) | 309 KB |
+| Universal (Apple Silicon + Intel) · .zip archive | [`cartridge-0.1.4-macos-universal.zip`](https://github.com/stoatworks-labs/cartridge/releases/download/v0.1.4/cartridge-0.1.4-macos-universal.zip) | 272 KB |
 
 </details>
 
@@ -148,7 +148,7 @@ is your responsibility too.
 
 | Build | Download | Size |
 | --- | --- | --- |
-| x64 · .zip archive | [`cartridge-0.1.3-windows-x86_64.zip`](https://github.com/stoatworks-labs/cartridge/releases/download/v0.1.3/cartridge-0.1.3-windows-x86_64.zip) | 173 KB |
+| x64 · .zip archive | [`cartridge-0.1.4-windows-x86_64.zip`](https://github.com/stoatworks-labs/cartridge/releases/download/v0.1.4/cartridge-0.1.4-windows-x86_64.zip) | 175 KB |
 
 </details>
 
